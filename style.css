@@ -1,0 +1,269 @@
+/* -----------------------------------
+   GLOBAL SETTINGS
+----------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+
+/* -----------------------------------
+   LOGIN / REGISTRATION FORM
+----------------------------------- */
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.login-box {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-box h3 {
+    color: #667eea;
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.login-box select,
+.login-box input {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: "Poppins", sans-serif;
+}
+
+.login-box select:focus,
+.login-box input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    background-color: #f9f7ff;
+}
+
+.login-box select {
+    cursor: pointer;
+    background-color: #fff;
+}
+
+.login-box button {
+    width: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 14px;
+    margin-top: 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.login-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.login-box button:active {
+    transform: translateY(0);
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #666;
+}
+
+.switch-text span {
+    color: #667eea;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.switch-text span:hover {
+    color: #764ba2;
+    text-decoration: underline;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.message.error {
+    background-color: #ffebee;
+    color: #c62828;
+    border-left: 4px solid #c62828;
+}
+
+.message.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+}
+
+.message.info {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border-left: 4px solid #1565c0;
+}
+
+
+/* -----------------------------------
+   DASHBOARD MAIN LAYOUT
+----------------------------------- */
+
+.dashboard-container {
+    max-width: 800px;
+    margin: auto;
+}
+
+header {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+header h2 {
+    color: #333;
+}
+
+.logout-btn {
+    background: #ff4d4d;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-btn:hover {
+    background: #cc0000;
+}
+
+
+/* -----------------------------------
+   DASHBOARD PANELS
+----------------------------------- */
+
+.panel {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-left: 5px solid;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.panel h3 {
+    margin-bottom: 10px;
+}
+
+.admin-title {
+    color: #007bff;
+}
+
+.teacher-title {
+    color: #28a745;
+}
+
+.student-title {
+    color: #ff9800;
+}
+
+
+/* Student list & approvals */
+
+.student-card {
+    background: #f8f9fa;
+    padding: 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.approve-btn {
+    background: #28a745;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    border: none;
+    margin-top: 6px;
+    cursor: pointer;
+}
+
+.approve-btn:hover {
+    background: #1f7a37;
+}
+
+
+/* Fingerprint status */
+
+#fpStatus {
+    font-weight: bold;
+    color: #ff9800;
+}

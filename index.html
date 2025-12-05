@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biometric Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjRoAgz_n5t1J4RyF02YIU7cmJhaZSu20",
+            authDomain: "iot-4aa3f.firebaseapp.com",
+            databaseURL: "https://iot-4aa3f-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "iot-4aa3f",
+            storageBucket: "iot-4aa3f.appspot.com",
+            messagingSenderId: "999352321213",
+            appId: "1:999352321213:web:fb0aacc9d957f0227be3d4",
+            measurementId: "G-LWG43Q330F"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+
+        // AUTO FINGERPRINT ID (1–120)
+        async function getAvailableFingerprintID() {
+            const snap = await firebase.database().ref("students").get();
+            const used = new Set();
+
+            if (snap.exists()) {
+                snap.forEach(s => {
+                    const v = s.val();
+                    if (v.fingerprintID) used.add(Number(v.fingerprintID));
+                });
+            }
+
+            for (let i = 1; i <= 120; i++) {
+                if (!used.has(i)) return i;
+            }
+            return null;
+        }
+
+        async function registerStudent() {
+
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim();
+            const password = document.getElementById("regPassword").value.trim();
+            const roll = document.getElementById("regRoll").value.trim();
+            const dept = document.getElementById("regDepartment").value.trim();
+            const year = document.getElementById("regYear").value.trim();
+
+            if (!name || !email || !password || !roll || !dept || !year) {
+                alert("Please fill all fields!");
+                return;
+            }
+
+            // 1️⃣ Auto Fingerprint ID
+            const fingerprintID = await getAvailableFingerprintID();
+            if (!fingerprintID) {
+                alert("All Finger IDs used!");
+                return;
+            }
+
+            // 2️⃣ Create Firebase Auth User
+            const user = await firebase.auth().createUserWithEmailAndPassword(email, password);
+
+            // 3️⃣ Save Student Record
+            await firebase.database().ref("students/" + roll).set({
+                uid: user.user.uid,
+                name,
+                email,
+                department: dept,
+                year,
+                roll,
+                fingerprintID
+            });
+
+            alert("Student Registered! Fingerprint ID = " + fingerprintID);
+
+            // 4️⃣ Start Arduino Enrollment Trigger
+            firebase.database().ref("fingerprint/enroll").set({
+                enrollID: fingerprintID,
+                roll,
+                time: Date.now()
+            });
+
+            document.getElementById("fingerprintStatus").innerText =
+                "Enrollment Started for Fingerprint ID " + fingerprintID;
+        }
+    </script>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="login-box">
+            <h2>📊 Biometric Attendance</h2>
+
+            <div id="loginForm">
+                <h3>Login</h3>
+                <select id="loginRole">
+                    <option value="student">Student</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="admin">Admin</option>
+                </select>
+
+                <input type="email" id="loginEmail" placeholder="Email Address">
+                <input type="password" id="loginPassword" placeholder="Password">
+
+                <button onclick="loginUser()">Login</button>
+
+                <p class="switch-text">
+                    New Student? <span onclick="showRegister()">Register here</span>
+                </p>
+            </div>
+
+            <div id="registerForm" style="display:none;">
+                <h3>Student Registration</h3>
+
+                <input type="text" id="regName" placeholder="Full Name">
+                <input type="email" id="regEmail" placeholder="Email Address">
+                <input type="password" id="regPassword" placeholder="Password">
+                <input type="text" id="regRoll" placeholder="Roll Number">
+
+                <select id="regDepartment">
+                    <option value="">Select Department</option>
+                    <option value="cse">Computer Science</option>
+                    <option value="ece">Electronics</option>
+                    <option value="me">Mechanical</option>
+                </select>
+
+                <select id="regYear">
+                    <option value="">Select Year</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                </select>
+
+                <p id="autoFingerID" style="font-weight:bold; color:green; margin-bottom:10px;"></p>
+
+                <button onclick="registerStudent()">Register</button>
+
+                <p class="switch-text">
+                    Already registered? <span onclick="showLogin()">Login</span>
+                </p>
+            </div>
+
+            <div id="message" class="message"></div>
+
+        </div>
+    </div>
+
+    <script>
+        async function showAutoFingerprintID() {
+            const id = await getAvailableFingerprintID();
+            if (id) {
+                document.getElementById("autoFingerID").innerText =
+                    "Assigned Fingerprint ID: " + id;
+            } else {
+                document.getElementById("autoFingerID").innerText =
+                    "No Finger ID Available!";
+            }
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
